@@ -1,0 +1,354 @@
+{
+ "generated_by": "python -m pipeline.window_experiment",
+ "stage": "validation only: training-window comparison for linear regression and gradient boosting, single run, settings unchanged, nothing tuned. Not the final experiment; no test-period (2025) data was read.",
+ "rules": "docs/forecasting_rules.md (section 7)",
+ "validation_period": [
+  "2024-07-01",
+  "2024-12-31"
+ ],
+ "window_rule": "A training row is used only if its target hour and both lag hours are inside the window, so the first 7 days of each window give no training rows.",
+ "min_linear_training_hours": 168,
+ "common_eligible_hours": 315960,
+ "stations_scored": 39,
+ "station_directions_scored": 77,
+ "windows": [
+  {
+   "window_months": 1,
+   "window": [
+    "2024-06-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2024-06-08T00:00:00",
+   "training_hours": 41184,
+   "linear_models_fitted": 77,
+   "roads_without_linear_model": 1,
+   "linear_eligible_hours": 315960,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 5643,
+   "linear_fit_seconds_all_roads": 1.4,
+   "gbm": {
+    "boosting_rounds_used": 100,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 37065,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 0.3
+   }
+  },
+  {
+   "window_months": 3,
+   "window": [
+    "2024-04-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2024-04-08T00:00:00",
+   "training_hours": 144120,
+   "linear_models_fitted": 78,
+   "roads_without_linear_model": 0,
+   "linear_eligible_hours": 319248,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 6822,
+   "linear_fit_seconds_all_roads": 1.5,
+   "gbm": {
+    "boosting_rounds_used": 89,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 129708,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 0.4
+   }
+  },
+  {
+   "window_months": 6,
+   "window": [
+    "2024-01-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2024-01-08T00:00:00",
+   "training_hours": 295872,
+   "linear_models_fitted": 78,
+   "roads_without_linear_model": 0,
+   "linear_eligible_hours": 319248,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 6973,
+   "linear_fit_seconds_all_roads": 1.5,
+   "gbm": {
+    "boosting_rounds_used": 100,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 266284,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 0.6
+   }
+  },
+  {
+   "window_months": 12,
+   "window": [
+    "2023-07-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2023-07-08T00:00:00",
+   "training_hours": 621456,
+   "linear_models_fitted": 78,
+   "roads_without_linear_model": 0,
+   "linear_eligible_hours": 319248,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 7618,
+   "linear_fit_seconds_all_roads": 1.6,
+   "gbm": {
+    "boosting_rounds_used": 100,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 559310,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 0.9
+   }
+  },
+  {
+   "window_months": 24,
+   "window": [
+    "2022-07-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2022-07-08T00:00:00",
+   "training_hours": 1240104,
+   "linear_models_fitted": 78,
+   "roads_without_linear_model": 0,
+   "linear_eligible_hours": 319248,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 7360,
+   "linear_fit_seconds_all_roads": 1.8,
+   "gbm": {
+    "boosting_rounds_used": 100,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 1116093,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 1.5
+   }
+  },
+  {
+   "window_months": 30,
+   "window": [
+    "2022-01-01",
+    "2024-06-30"
+   ],
+   "first_training_target_hour": "2022-01-08T00:00:00",
+   "training_hours": 1546056,
+   "linear_models_fitted": 78,
+   "roads_without_linear_model": 0,
+   "linear_eligible_hours": 319248,
+   "gbm_eligible_hours": 319248,
+   "linear_predictions_clipped_to_zero": 7235,
+   "linear_fit_seconds_all_roads": 1.9,
+   "gbm": {
+    "boosting_rounds_used": 100,
+    "max_rounds": 100,
+    "early_stopping_used": true,
+    "training_hours_used_to_grow_trees": 1391450,
+    "predictions_clipped_to_zero": 0,
+    "fit_seconds": 1.8
+   }
+  }
+ ],
+ "results": [
+  {
+   "window_months": 1,
+   "model": "linear",
+   "wape": 0.1167,
+   "mae": 37.59,
+   "median_station_direction_wape": 0.1306,
+   "worst_station_direction_wape": 1.6688,
+   "station_directions_better_than_same_hour_last_week": 42
+  },
+  {
+   "window_months": 1,
+   "model": "gbm",
+   "wape": 0.1008,
+   "mae": 32.48,
+   "median_station_direction_wape": 0.1187,
+   "worst_station_direction_wape": 0.244,
+   "station_directions_better_than_same_hour_last_week": 75
+  },
+  {
+   "window_months": 3,
+   "model": "linear",
+   "wape": 0.1087,
+   "mae": 35.01,
+   "median_station_direction_wape": 0.1276,
+   "worst_station_direction_wape": 0.2742,
+   "station_directions_better_than_same_hour_last_week": 63
+  },
+  {
+   "window_months": 3,
+   "model": "gbm",
+   "wape": 0.0981,
+   "mae": 31.61,
+   "median_station_direction_wape": 0.1156,
+   "worst_station_direction_wape": 0.2426,
+   "station_directions_better_than_same_hour_last_week": 75
+  },
+  {
+   "window_months": 6,
+   "model": "linear",
+   "wape": 0.1068,
+   "mae": 34.41,
+   "median_station_direction_wape": 0.1266,
+   "worst_station_direction_wape": 0.2223,
+   "station_directions_better_than_same_hour_last_week": 66
+  },
+  {
+   "window_months": 6,
+   "model": "gbm",
+   "wape": 0.0976,
+   "mae": 31.44,
+   "median_station_direction_wape": 0.1139,
+   "worst_station_direction_wape": 0.2388,
+   "station_directions_better_than_same_hour_last_week": 77
+  },
+  {
+   "window_months": 12,
+   "model": "linear",
+   "wape": 0.1063,
+   "mae": 34.24,
+   "median_station_direction_wape": 0.124,
+   "worst_station_direction_wape": 0.2162,
+   "station_directions_better_than_same_hour_last_week": 68
+  },
+  {
+   "window_months": 12,
+   "model": "gbm",
+   "wape": 0.0948,
+   "mae": 30.54,
+   "median_station_direction_wape": 0.1123,
+   "worst_station_direction_wape": 0.2293,
+   "station_directions_better_than_same_hour_last_week": 77
+  },
+  {
+   "window_months": 24,
+   "model": "linear",
+   "wape": 0.1068,
+   "mae": 34.41,
+   "median_station_direction_wape": 0.1225,
+   "worst_station_direction_wape": 0.2115,
+   "station_directions_better_than_same_hour_last_week": 67
+  },
+  {
+   "window_months": 24,
+   "model": "gbm",
+   "wape": 0.0952,
+   "mae": 30.68,
+   "median_station_direction_wape": 0.1118,
+   "worst_station_direction_wape": 0.2291,
+   "station_directions_better_than_same_hour_last_week": 77
+  },
+  {
+   "window_months": 30,
+   "model": "linear",
+   "wape": 0.1068,
+   "mae": 34.42,
+   "median_station_direction_wape": 0.1227,
+   "worst_station_direction_wape": 0.2116,
+   "station_directions_better_than_same_hour_last_week": 68
+  },
+  {
+   "window_months": 30,
+   "model": "gbm",
+   "wape": 0.0955,
+   "mae": 30.75,
+   "median_station_direction_wape": 0.1119,
+   "worst_station_direction_wape": 0.2309,
+   "station_directions_better_than_same_hour_last_week": 77
+  }
+ ],
+ "milestone_hours": 319248,
+ "results_on_all_milestone_hours": [
+  {
+   "window_months": 1,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.101,
+   "mae": 32.27
+  },
+  {
+   "window_months": 3,
+   "model": "linear",
+   "hours": 319248,
+   "wape": 0.1088,
+   "mae": 34.76
+  },
+  {
+   "window_months": 3,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.0983,
+   "mae": 31.4
+  },
+  {
+   "window_months": 6,
+   "model": "linear",
+   "hours": 319248,
+   "wape": 0.107,
+   "mae": 34.17
+  },
+  {
+   "window_months": 6,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.0978,
+   "mae": 31.24
+  },
+  {
+   "window_months": 12,
+   "model": "linear",
+   "hours": 319248,
+   "wape": 0.1065,
+   "mae": 34.0
+  },
+  {
+   "window_months": 12,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.095,
+   "mae": 30.34
+  },
+  {
+   "window_months": 24,
+   "model": "linear",
+   "hours": 319248,
+   "wape": 0.107,
+   "mae": 34.17
+  },
+  {
+   "window_months": 24,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.0954,
+   "mae": 30.48
+  },
+  {
+   "window_months": 30,
+   "model": "linear",
+   "hours": 319248,
+   "wape": 0.107,
+   "mae": 34.17
+  },
+  {
+   "window_months": 30,
+   "model": "gbm",
+   "hours": 319248,
+   "wape": 0.0956,
+   "mae": 30.55
+  }
+ ],
+ "baselines_on_common_hours": {
+  "seasonal_naive": {
+   "wape": 0.1107,
+   "mae": 35.66
+  },
+  "historical_average": {
+   "wape": 0.1187,
+   "mae": 38.24
+  }
+ }
+}

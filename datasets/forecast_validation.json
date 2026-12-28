@@ -1,0 +1,27 @@
+{
+ "generated_by": "python -m pipeline.forecast",
+ "stage": "validation only: two baselines. Not the final experiment; no test-period (2025) data was read.",
+ "rules": "docs/forecasting_rules.md",
+ "training_period": [
+  "2022-01-01",
+  "2024-06-30"
+ ],
+ "validation_period": [
+  "2024-07-01",
+  "2024-12-31"
+ ],
+ "candidate_stations": 39,
+ "stations_scored": 39,
+ "station_directions_scored": 78,
+ "validation_hours_counted": 331128,
+ "removed_outage_day_hours": 0,
+ "excluded_missing_lag_168": 7488,
+ "excluded_missing_training_average": 0,
+ "excluded_both_missing": 0,
+ "eligible_hours": 323640,
+ "actual_vehicles_in_eligible_hours": 102996133,
+ "wape": {
+  "seasonal_naive": 0.1116,
+  "historical_average": 0.1196
+ }
+}

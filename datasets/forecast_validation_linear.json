@@ -1,0 +1,70 @@
+{
+ "generated_by": "python -m pipeline.linear_model",
+ "stage": "validation only: linear regression vs the two baselines, single run, nothing tuned. Not the final experiment; no test-period (2025) data was read.",
+ "rules": "docs/forecasting_rules.md",
+ "training_period": [
+  "2022-01-01",
+  "2024-06-30"
+ ],
+ "validation_period": [
+  "2024-07-01",
+  "2024-12-31"
+ ],
+ "features": [
+  "lag_24",
+  "lag_168",
+  "hour",
+  "weekday"
+ ],
+ "model": "sklearn LinearRegression (default settings), one per station-direction; hour and weekday one-hot encoded with the first category dropped; negative predictions set to 0",
+ "models_fitted": 78,
+ "stations_scored": 39,
+ "station_directions_scored": 78,
+ "baseline_eligible_hours": 323640,
+ "excluded_missing_lag_24": 4392,
+ "excluded_no_linear_model": 0,
+ "common_eligible_hours": 319248,
+ "linear_predictions_clipped_to_zero": 7235,
+ "training_hours_used": 1546056,
+ "actual_vehicles_in_scored_hours": 101967561,
+ "overall": {
+  "seasonal_naive": {
+   "wape": 0.1109,
+   "mae": 35.42
+  },
+  "historical_average": {
+   "wape": 0.1189,
+   "mae": 37.99
+  },
+  "linear": {
+   "wape": 0.107,
+   "mae": 34.17
+  }
+ },
+ "linear_wape_change_vs_same_hour_last_week_points": -0.39,
+ "linear_skill_vs_same_hour_last_week": 0.0352,
+ "by_station_direction": {
+  "station_directions": 78,
+  "linear_better_than_same_hour_last_week": 69,
+  "linear_worse_than_same_hour_last_week": 9,
+  "lowest_wape_count": {
+   "seasonal_naive": 2,
+   "historical_average": 26,
+   "linear": 50
+  },
+  "median_station_direction_wape": {
+   "seasonal_naive": 0.132,
+   "historical_average": 0.1398,
+   "linear": 0.1235
+  },
+  "worst_station_direction_wape": {
+   "seasonal_naive": 0.2415,
+   "historical_average": 0.3484,
+   "linear": 0.2116
+  }
+ },
+ "median_lag_coefficients": {
+  "lag_24": 0.202,
+  "lag_168": 0.567
+ }
+}

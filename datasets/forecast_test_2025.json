@@ -1,0 +1,424 @@
+{
+ "generated_by": "python -m pipeline.test_evaluation",
+ "stage": "final held-out test on 2025, run under the frozen protocol; settings chosen on validation only",
+ "protocol": "docs/test_protocol.md",
+ "protocol_sha256": "abd89eb57db69f68c977a398a412bbdca1cf458077cc2a5ad2661d2cc9299afc",
+ "training_end": "2024-12-31",
+ "test_period": [
+  "2025-01-01",
+  "2025-12-31"
+ ],
+ "primary_window_months": 12,
+ "min_linear_training_hours": 168,
+ "test_hours_counted": 638328,
+ "eligible_hours": 608928,
+ "excluded_from_eligible": {
+  "missing_lag_24_or_168": 29400,
+  "missing_hour_of_week_average": 0
+ },
+ "primary_sample": {
+  "hours": 608928,
+  "excluded_eligible_hours_without_a_primary_prediction": 0,
+  "stations": 39,
+  "station_directions": 78,
+  "actual_vehicles": 181572230,
+  "results": {
+   "seasonal_naive": {
+    "name": "Same hour last week",
+    "wape": 0.114,
+    "mae": 34.0,
+    "skill_vs_same_hour_last_week": 0.0,
+    "median_station_direction_wape": 0.1359,
+    "worst_station_direction_wape": 0.2399,
+    "station_directions_better_than_same_hour_last_week": 0
+   },
+   "historical_average": {
+    "name": "Hour-of-week average",
+    "wape": 0.1251,
+    "mae": 37.29,
+    "skill_vs_same_hour_last_week": -0.0966,
+    "median_station_direction_wape": 0.133,
+    "worst_station_direction_wape": 0.3783,
+    "station_directions_better_than_same_hour_last_week": 42
+   },
+   "linear_12": {
+    "name": "Linear regression (12 months)",
+    "wape": 0.1103,
+    "mae": 32.89,
+    "skill_vs_same_hour_last_week": 0.0328,
+    "median_station_direction_wape": 0.1275,
+    "worst_station_direction_wape": 0.221,
+    "station_directions_better_than_same_hour_last_week": 70
+   },
+   "gbm_12": {
+    "name": "Gradient boosting (12 months)",
+    "wape": 0.0989,
+    "mae": 29.49,
+    "skill_vs_same_hour_last_week": 0.1326,
+    "median_station_direction_wape": 0.1166,
+    "worst_station_direction_wape": 0.2255,
+    "station_directions_better_than_same_hour_last_week": 78
+   }
+  },
+  "road_bootstrap": [
+   {
+    "method": "gbm_12",
+    "compared_with": "linear_12",
+    "wape_gap_points": -1.14,
+    "interval_95_points": [
+     -1.27,
+     -0.99
+    ],
+    "verdict": "lower WAPE (interval excludes 0)"
+   },
+   {
+    "method": "gbm_12",
+    "compared_with": "seasonal_naive",
+    "wape_gap_points": -1.51,
+    "interval_95_points": [
+     -1.7,
+     -1.35
+    ],
+    "verdict": "lower WAPE (interval excludes 0)"
+   },
+   {
+    "method": "linear_12",
+    "compared_with": "seasonal_naive",
+    "wape_gap_points": -0.37,
+    "interval_95_points": [
+     -0.54,
+     -0.23
+    ],
+    "verdict": "lower WAPE (interval excludes 0)"
+   }
+  ],
+  "bootstrap": {
+   "resamples": 2000,
+   "seed": 0,
+   "unit": "station-direction"
+  },
+  "monthly_wape": [
+   {
+    "month": "2025-01",
+    "hours": 47040,
+    "seasonal_naive": 0.1436,
+    "historical_average": 0.1487,
+    "linear_12": 0.1351,
+    "gbm_12": 0.1208
+   },
+   {
+    "month": "2025-02",
+    "hours": 46488,
+    "seasonal_naive": 0.1468,
+    "historical_average": 0.154,
+    "linear_12": 0.1389,
+    "gbm_12": 0.1292
+   },
+   {
+    "month": "2025-03",
+    "hours": 48960,
+    "seasonal_naive": 0.0749,
+    "historical_average": 0.0933,
+    "linear_12": 0.0848,
+    "gbm_12": 0.0704
+   },
+   {
+    "month": "2025-04",
+    "hours": 36264,
+    "seasonal_naive": 0.1102,
+    "historical_average": 0.1071,
+    "linear_12": 0.104,
+    "gbm_12": 0.0955
+   },
+   {
+    "month": "2025-05",
+    "hours": 54840,
+    "seasonal_naive": 0.1135,
+    "historical_average": 0.1162,
+    "linear_12": 0.1071,
+    "gbm_12": 0.0971
+   },
+   {
+    "month": "2025-06",
+    "hours": 53424,
+    "seasonal_naive": 0.0998,
+    "historical_average": 0.1238,
+    "linear_12": 0.0979,
+    "gbm_12": 0.088
+   },
+   {
+    "month": "2025-07",
+    "hours": 55056,
+    "seasonal_naive": 0.1191,
+    "historical_average": 0.1417,
+    "linear_12": 0.1096,
+    "gbm_12": 0.0973
+   },
+   {
+    "month": "2025-08",
+    "hours": 54600,
+    "seasonal_naive": 0.0861,
+    "historical_average": 0.1272,
+    "linear_12": 0.0889,
+    "gbm_12": 0.0798
+   },
+   {
+    "month": "2025-09",
+    "hours": 54672,
+    "seasonal_naive": 0.109,
+    "historical_average": 0.1122,
+    "linear_12": 0.1075,
+    "gbm_12": 0.0979
+   },
+   {
+    "month": "2025-10",
+    "hours": 54696,
+    "seasonal_naive": 0.0946,
+    "historical_average": 0.109,
+    "linear_12": 0.0949,
+    "gbm_12": 0.0871
+   },
+   {
+    "month": "2025-11",
+    "hours": 53352,
+    "seasonal_naive": 0.1137,
+    "historical_average": 0.1244,
+    "linear_12": 0.1156,
+    "gbm_12": 0.1021
+   },
+   {
+    "month": "2025-12",
+    "hours": 49536,
+    "seasonal_naive": 0.1775,
+    "historical_average": 0.1467,
+    "linear_12": 0.1553,
+    "gbm_12": 0.1359
+   }
+  ],
+  "months_won": {
+   "gbm_12 beats linear_12": 12,
+   "gbm_12 beats seasonal_naive": 12,
+   "linear_12 beats seasonal_naive": 8
+  }
+ },
+ "window_sample": {
+  "hours": 595200,
+  "stations": 38,
+  "station_directions": 76,
+  "windows": [
+   {
+    "window_months": 1,
+    "window": [
+     "2024-12-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2024-12-08T00:00:00",
+    "training_hours": 39624,
+    "linear_models_fitted": 76,
+    "roads_without_linear_model": 2,
+    "linear_eligible_hours": 595200,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 31163,
+    "linear_fit_seconds_all_roads": 2.6,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 35661,
+     "predictions_clipped_to_zero": 1,
+     "fit_seconds": 0.4
+    }
+   },
+   {
+    "window_months": 3,
+    "window": [
+     "2024-10-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2024-10-08T00:00:00",
+    "training_hours": 147720,
+    "linear_models_fitted": 78,
+    "roads_without_linear_model": 0,
+    "linear_eligible_hours": 608928,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 18979,
+    "linear_fit_seconds_all_roads": 2.6,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 132948,
+     "predictions_clipped_to_zero": 0,
+     "fit_seconds": 0.5
+    }
+   },
+   {
+    "window_months": 6,
+    "window": [
+     "2024-07-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2024-07-08T00:00:00",
+    "training_hours": 307800,
+    "linear_models_fitted": 78,
+    "roads_without_linear_model": 0,
+    "linear_eligible_hours": 608928,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 16487,
+    "linear_fit_seconds_all_roads": 2.7,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 277020,
+     "predictions_clipped_to_zero": 0,
+     "fit_seconds": 0.8
+    }
+   },
+   {
+    "window_months": 12,
+    "window": [
+     "2024-01-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2024-01-08T00:00:00",
+    "training_hours": 615120,
+    "linear_models_fitted": 78,
+    "roads_without_linear_model": 0,
+    "linear_eligible_hours": 608928,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 15134,
+    "linear_fit_seconds_all_roads": 2.7,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 553608,
+     "predictions_clipped_to_zero": 0,
+     "fit_seconds": 1.1
+    }
+   },
+   {
+    "window_months": 24,
+    "window": [
+     "2023-01-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2023-01-08T00:00:00",
+    "training_hours": 1243968,
+    "linear_models_fitted": 78,
+    "roads_without_linear_model": 0,
+    "linear_eligible_hours": 608928,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 15200,
+    "linear_fit_seconds_all_roads": 3.2,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 1119571,
+     "predictions_clipped_to_zero": 0,
+     "fit_seconds": 1.8
+    }
+   },
+   {
+    "window_months": 30,
+    "window": [
+     "2022-07-01",
+     "2024-12-31"
+    ],
+    "first_training_target_hour": "2022-07-08T00:00:00",
+    "training_hours": 1559352,
+    "linear_models_fitted": 78,
+    "roads_without_linear_model": 0,
+    "linear_eligible_hours": 608928,
+    "gbm_eligible_hours": 608928,
+    "linear_predictions_clipped_to_zero": 15080,
+    "linear_fit_seconds_all_roads": 3.1,
+    "gbm": {
+     "boosting_rounds_used": 100,
+     "max_rounds": 100,
+     "early_stopping_used": true,
+     "training_hours_used_to_grow_trees": 1403416,
+     "predictions_clipped_to_zero": 0,
+     "fit_seconds": 2.0
+    }
+   }
+  ],
+  "results": [
+   {
+    "window_months": 1,
+    "model": "linear",
+    "wape": 0.1373,
+    "mae": 41.29
+   },
+   {
+    "window_months": 1,
+    "model": "gbm",
+    "wape": 0.1169,
+    "mae": 35.16
+   },
+   {
+    "window_months": 3,
+    "model": "linear",
+    "wape": 0.116,
+    "mae": 34.89
+   },
+   {
+    "window_months": 3,
+    "model": "gbm",
+    "wape": 0.1016,
+    "mae": 30.54
+   },
+   {
+    "window_months": 6,
+    "model": "linear",
+    "wape": 0.1107,
+    "mae": 33.28
+   },
+   {
+    "window_months": 6,
+    "model": "gbm",
+    "wape": 0.0992,
+    "mae": 29.84
+   },
+   {
+    "window_months": 12,
+    "model": "linear",
+    "wape": 0.11,
+    "mae": 33.08
+   },
+   {
+    "window_months": 12,
+    "model": "gbm",
+    "wape": 0.0985,
+    "mae": 29.64
+   },
+   {
+    "window_months": 24,
+    "model": "linear",
+    "wape": 0.1105,
+    "mae": 33.23
+   },
+   {
+    "window_months": 24,
+    "model": "gbm",
+    "wape": 0.0985,
+    "mae": 29.63
+   },
+   {
+    "window_months": 30,
+    "model": "linear",
+    "wape": 0.1102,
+    "mae": 33.15
+   },
+   {
+    "window_months": 30,
+    "model": "gbm",
+    "wape": 0.0984,
+    "mae": 29.59
+   }
+  ]
+ },
+ "scope": "39 FHWA count stations on other Massachusetts roads. Not predictions or validated forecasts for Hayden Rowe Street, and not a measure of congestion."
+}

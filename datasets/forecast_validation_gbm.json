@@ -1,0 +1,90 @@
+{
+ "generated_by": "python -m pipeline.gbm_model",
+ "stage": "validation only: gradient boosting vs linear regression and the two baselines, single run, default settings, nothing tuned. Not the final experiment; no test-period (2025) data was read.",
+ "rules": "docs/forecasting_rules.md",
+ "training_period": [
+  "2022-01-01",
+  "2024-06-30"
+ ],
+ "validation_period": [
+  "2024-07-01",
+  "2024-12-31"
+ ],
+ "features": [
+  "lag_24",
+  "lag_168",
+  "hour",
+  "weekday"
+ ],
+ "model": "sklearn HistGradientBoostingRegressor, default settings, random_state=0; one model for all station-directions (no station identifier); negative predictions set to 0",
+ "stations_scored": 39,
+ "station_directions_scored": 78,
+ "linear_milestone_hours": 319248,
+ "excluded_no_gbm_prediction": 0,
+ "common_eligible_hours": 319248,
+ "training_hours_used": 1546056,
+ "linear_predictions_clipped_to_zero": 7235,
+ "gbm": {
+  "boosting_rounds_used": 100,
+  "max_rounds": 100,
+  "early_stopping_used": true,
+  "early_stopping_rule": "stop if the loss on the held-out training hours does not improve by more than 1e-07 for 10 rounds in a row",
+  "training_hours_used_to_grow_trees": 1391450,
+  "training_hours_held_out_for_early_stopping": 154606,
+  "predictions_clipped_to_zero": 0,
+  "fit_seconds": 1.9,
+  "predict_seconds": 0.13
+ },
+ "actual_vehicles_in_scored_hours": 101967561,
+ "overall": {
+  "seasonal_naive": {
+   "wape": 0.1109,
+   "mae": 35.42
+  },
+  "historical_average": {
+   "wape": 0.1189,
+   "mae": 37.99
+  },
+  "linear": {
+   "wape": 0.107,
+   "mae": 34.17
+  },
+  "gbm": {
+   "wape": 0.0956,
+   "mae": 30.55
+  }
+ },
+ "gbm_wape_change_vs_linear_points": -1.14,
+ "gbm_wape_change_vs_same_hour_last_week_points": -1.53,
+ "by_station_direction": {
+  "station_directions": 78,
+  "gbm_better_than_linear": 62,
+  "gbm_worse_than_linear": 16,
+  "gbm_better_than_same_hour_last_week": 78,
+  "lowest_wape_count": {
+   "seasonal_naive": 0,
+   "historical_average": 12,
+   "linear": 13,
+   "gbm": 53
+  },
+  "median_station_direction_wape": {
+   "seasonal_naive": 0.132,
+   "historical_average": 0.1398,
+   "linear": 0.1235,
+   "gbm": 0.1134
+  },
+  "worst_station_direction_wape": {
+   "seasonal_naive": 0.2415,
+   "historical_average": 0.3484,
+   "linear": 0.2116,
+   "gbm": 0.2309
+  }
+ },
+ "computer": {
+  "python": "3.12.8",
+  "scikit_learn": "1.9.1",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "note": "Timings are wall-clock seconds on this computer and change from run to run."
+ }
+}

@@ -1,0 +1,25 @@
+# Public FHWA files downloaded by the pipeline (too large for git).
+# Re-download with: python -m pipeline.download_tmas. Fingerprints: datasets/tmas_manifest.csv
+/raw_public/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Web app
+node_modules/
+dist/

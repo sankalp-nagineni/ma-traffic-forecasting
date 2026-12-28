@@ -1,0 +1,235 @@
+{
+ "generated_by": "python -m pipeline.short_count",
+ "rules": "docs/short_count_rules.md",
+ "what": "Other Massachusetts roads (FHWA TMAS), not Hayden Rowe: each road pretends it was counted only on 2022-09-20/21, and its weekday hours in 2023-2024 are predicted from that.",
+ "count_days": [
+  "2022-09-20",
+  "2022-09-21"
+ ],
+ "scored_period": [
+  "2023-01-01",
+  "2024-12-31"
+ ],
+ "stations_scored": 37,
+ "weekday_hours_in_period": 933864,
+ "excluded_no_complete_count_days": 48096,
+ "excluded_no_factor": 0,
+ "excluded_no_own_history": 0,
+ "scored_hours": 885768,
+ "actual_vehicles": 289108316,
+ "overall": {
+  "short_count_profile": {
+   "hourly_wape": 0.1321,
+   "daily_total_wape": 0.0899
+  },
+  "short_count_factored": {
+   "hourly_wape": 0.1313,
+   "daily_total_wape": 0.0869
+  },
+  "own_history": {
+   "hourly_wape": 0.12,
+   "daily_total_wape": 0.0903
+  }
+ },
+ "by_year": {
+  "2023": {
+   "short_count_profile": {
+    "hourly_wape": 0.1323,
+    "daily_total_wape": 0.0918
+   },
+   "short_count_factored": {
+    "hourly_wape": 0.1284,
+    "daily_total_wape": 0.0842
+   },
+   "own_history": {
+    "hourly_wape": 0.1178,
+    "daily_total_wape": 0.0886
+   }
+  },
+  "2024": {
+   "short_count_profile": {
+    "hourly_wape": 0.1319,
+    "daily_total_wape": 0.0881
+   },
+   "short_count_factored": {
+    "hourly_wape": 0.1342,
+    "daily_total_wape": 0.0894
+   },
+   "own_history": {
+    "hourly_wape": 0.122,
+    "daily_total_wape": 0.092
+   }
+  }
+ },
+ "by_month": {
+  "01": {
+   "short_count_profile": 0.1761,
+   "short_count_factored": 0.1475,
+   "own_history": 0.1388
+  },
+  "02": {
+   "short_count_profile": 0.1482,
+   "short_count_factored": 0.1544,
+   "own_history": 0.1222
+  },
+  "03": {
+   "short_count_profile": 0.1121,
+   "short_count_factored": 0.1121,
+   "own_history": 0.0935
+  },
+  "04": {
+   "short_count_profile": 0.1171,
+   "short_count_factored": 0.121,
+   "own_history": 0.1053
+  },
+  "05": {
+   "short_count_profile": 0.1133,
+   "short_count_factored": 0.1136,
+   "own_history": 0.1124
+  },
+  "06": {
+   "short_count_profile": 0.1169,
+   "short_count_factored": 0.1108,
+   "own_history": 0.1178
+  },
+  "07": {
+   "short_count_profile": 0.1634,
+   "short_count_factored": 0.1661,
+   "own_history": 0.1548
+  },
+  "08": {
+   "short_count_profile": 0.1344,
+   "short_count_factored": 0.1325,
+   "own_history": 0.124
+  },
+  "09": {
+   "short_count_profile": 0.107,
+   "short_count_factored": 0.109,
+   "own_history": 0.108
+  },
+  "10": {
+   "short_count_profile": 0.1029,
+   "short_count_factored": 0.1026,
+   "own_history": 0.1014
+  },
+  "11": {
+   "short_count_profile": 0.1391,
+   "short_count_factored": 0.1482,
+   "own_history": 0.126
+  },
+  "12": {
+   "short_count_profile": 0.1687,
+   "short_count_factored": 0.1701,
+   "own_history": 0.1392
+  }
+ },
+ "without_federal_holidays": {
+  "short_count_profile": {
+   "hourly_wape": 0.1226,
+   "daily_total_wape": 0.082
+  },
+  "short_count_factored": {
+   "hourly_wape": 0.124,
+   "daily_total_wape": 0.0822
+  },
+  "own_history": {
+   "hourly_wape": 0.1128,
+   "daily_total_wape": 0.085
+  }
+ },
+ "station_directions": {
+  "count": 74,
+  "median_hourly_wape": {
+   "short_count_profile": 0.1498,
+   "short_count_factored": 0.1469,
+   "own_history": 0.1323
+  },
+  "worst_hourly_wape": {
+   "short_count_profile": 0.4028,
+   "short_count_factored": 0.3485,
+   "own_history": 0.3523
+  },
+  "factored_better_than_profile": 51
+ },
+ "station_bootstrap": [
+  {
+   "method": "short_count_factored",
+   "compared_with": "short_count_profile",
+   "wape_gap_points": -0.08,
+   "interval_95_points": [
+    -0.82,
+    0.46
+   ],
+   "verdict": "no clear difference (interval includes 0)",
+   "unit": "station",
+   "units": 37
+  },
+  {
+   "method": "short_count_profile",
+   "compared_with": "own_history",
+   "wape_gap_points": 1.21,
+   "interval_95_points": [
+    0.64,
+    1.89
+   ],
+   "verdict": "higher WAPE (interval excludes 0)",
+   "unit": "station",
+   "units": 37
+  },
+  {
+   "method": "short_count_factored",
+   "compared_with": "own_history",
+   "wape_gap_points": 1.14,
+   "interval_95_points": [
+    0.48,
+    1.79
+   ],
+   "verdict": "higher WAPE (interval excludes 0)",
+   "unit": "station",
+   "units": 37
+  }
+ ],
+ "station_direction_bootstrap_superseded": [
+  {
+   "method": "short_count_factored",
+   "compared_with": "short_count_profile",
+   "wape_gap_points": -0.08,
+   "interval_95_points": [
+    -0.59,
+    0.33
+   ],
+   "verdict": "no clear difference (interval includes 0)",
+   "unit": "station-direction",
+   "units": 74
+  },
+  {
+   "method": "short_count_profile",
+   "compared_with": "own_history",
+   "wape_gap_points": 1.21,
+   "interval_95_points": [
+    0.65,
+    1.79
+   ],
+   "verdict": "higher WAPE (interval excludes 0)",
+   "unit": "station-direction",
+   "units": 74
+  },
+  {
+   "method": "short_count_factored",
+   "compared_with": "own_history",
+   "wape_gap_points": 1.14,
+   "interval_95_points": [
+    0.56,
+    1.67
+   ],
+   "verdict": "higher WAPE (interval excludes 0)",
+   "unit": "station-direction",
+   "units": 74
+  }
+ ],
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "unit_for_decisions": "station"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ma-traffic-forecasting",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run test:unit && npm run test:render",
+    "test:unit": "node --test src/lib/*.test.js",
+    "test:render": "vite build --ssr smoke/entry.jsx --outDir .smoke --emptyOutDir --logLevel warn && node --test smoke/render.test.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}
