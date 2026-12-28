@@ -11,7 +11,7 @@ import pytest
 
 from pipeline.forecast import wape
 from pipeline.test_evaluation import (PRIMARY, PROTOCOL_SHA256, RESULTS_CSV, RESULTS_JSON, TEST_PERIODS, monthly,
-                                      protocol_fingerprint, road_bootstrap, without_timings)
+                                      protocol_fingerprint, road_bootstrap, without_timings, reproduces)
 from pipeline.window_experiment import run_windows, window_start
 from tests.conftest import requires_tmas
 from tests.test_forecast import hourly
@@ -124,3 +124,16 @@ def test_saved_results_are_consistent():
     assert summary["window_sample"]["hours"] <= summary["eligible_hours"]
     assert set(primary["results"]) == set(PRIMARY)
     assert sum(r["hours"] for r in primary["monthly_wape"]) == primary["hours"]
+
+
+def test_reproduction_check_is_exact_for_the_main_result_and_allows_rounding_elsewhere():
+    saved = json.loads(RESULTS_JSON.read_text())
+    rounding = json.loads(RESULTS_JSON.read_text())
+    rounding["window_sample"]["results"][0]["mae"] -= 0.01
+    assert reproduces(saved, rounding)
+    wrong_window = json.loads(RESULTS_JSON.read_text())
+    wrong_window["window_sample"]["results"][0]["mae"] *= 1.01
+    assert not reproduces(saved, wrong_window)
+    wrong_main = json.loads(RESULTS_JSON.read_text())
+    wrong_main["primary_sample"]["results"]["gbm_12"]["mae"] += 0.01
+    assert not reproduces(saved, wrong_main)
