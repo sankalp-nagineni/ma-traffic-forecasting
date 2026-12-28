@@ -64,7 +64,7 @@ Every hour of every scored day that has a recorded count and a prediction from a
 
 ## Amendment, 2026-10-25 (after the first run): bootstrap unit
 
-The text above is unchanged from before the run. One rule was changed afterwards:
+Apart from the public-version note, the text above is unchanged from before the run. One rule was changed afterwards:
 
 - **Change:** the road bootstrap now resamples the **37 stations**, each with both of its directions, instead of the 74 station-directions. The decision rule ("better" = lower pooled hourly WAPE and a 95% interval that excludes 0) now uses this station interval.
 - **Why:** the two directions of a road share weather, closures, holidays and counter outages, so their errors move together. Resampling them as independent roads counts that shared evidence twice and makes the intervals too narrow. The problem was found in a review of the method, not from the results.
