@@ -15,6 +15,7 @@ Safeguards:
 
 import hashlib
 import json
+import math
 
 import numpy as np
 import pandas as pd
@@ -178,6 +179,23 @@ def without_timings(value):
     return value
 
 
+def reproduces(saved: dict, fresh: dict) -> bool:
+    """The primary results must match exactly. The secondary training-window results may differ in the last
+    rounded digit between computers (e.g. a MAE of 41.29 or 41.28), so they get a 0.1% tolerance."""
+    def close(a, b):
+        if isinstance(a, dict) and isinstance(b, dict):
+            return a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+        if isinstance(a, list) and isinstance(b, list):
+            return len(a) == len(b) and all(close(x, y) for x, y in zip(a, b))
+        if isinstance(a, float) or (isinstance(a, int) and not isinstance(a, bool)):
+            return isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-3)
+        return a == b
+
+    saved, fresh = without_timings(saved), without_timings(fresh)
+    exact = lambda r: {k: v for k, v in r.items() if k != "window_sample"}
+    return exact(saved) == exact(fresh) and close(saved["window_sample"], fresh["window_sample"])
+
+
 def main() -> None:
     if not vol_files():
         print("TMAS files not found in raw_public/tmas/; skipping the 2025 test.")
@@ -185,7 +203,7 @@ def main() -> None:
     summary, by_road = build()
     if RESULTS_JSON.exists():
         saved = json.loads(RESULTS_JSON.read_text())
-        same = without_timings(saved) == without_timings(json.loads(json.dumps(summary)))
+        same = reproduces(saved, json.loads(json.dumps(summary)))
         if not same:
             raise RuntimeError("the 2025 test did not reproduce the saved results; nothing was overwritten")
         print(f"2025 test reproduced the saved results in {RESULTS_JSON.relative_to(PROJECT_ROOT)} (not overwritten)")
