@@ -22,7 +22,7 @@ WAPE is the total size of the misses divided by the total traffic, so 9.89% mean
 - **The model's lead is real but small.** Gradient boosting beat "same hour last week" by 1.51 points (95% interval 1.37 to 1.68) and linear regression by 1.14 points (0.96 to 1.29).
 - **It didn't win everywhere.** It beat last week's count in all 78 station directions, but linear regression did better in 13 of the quieter ones.
 - **About a year of history is enough.** Training on 24 or 30 months instead of 12 barely changed the error.
-- **A two-day count goes further than I expected.** Predicting 2023–2024 weekdays from only two days in September 2022 gave a 13.2% error, against 12.0% using the road's whole 2022 history ([results](docs/short_count_results.md)).
+- **A two-day count was worse than a full year, but not by much.** In a separate experiment on 37 of the stations, predicting 2023–2024 weekdays from two days in September 2022 gave a 13.2% error, against 12.0% using the road's whole 2022 history ([results](docs/short_count_results.md)).
 
 ## How the test was kept fair
 
